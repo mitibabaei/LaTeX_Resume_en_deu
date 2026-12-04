@@ -1,0 +1,518 @@
+% !TeX program = xelatex
+%==============================================================================
+%  CV TEMPLATE  —  SHOWCASE
+%------------------------------------------------------------------------------
+%  Builds CV_Showcase.pdf, the preview of this template for GitHub:
+%    Page 1  Guide: how to fill in each section
+%    Pages 2-3  English example  (CV_Template_EN.tex, filled in)
+%    Pages 4-5  German example   (CV_Template_DE.tex, filled in)
+%
+%  The person in the examples (Alice Wonder), all companies, universities,
+%  addresses, links and phone numbers are FICTIONAL.
+%  - Links point to example.com.
+%  - The phone number is invented and not a valid German number.
+%  - example_avatar.png is a neutral silhouette, not a real person.
+%
+%  Compile with XeLaTeX:   xelatex CV_Showcase.tex
+%  To use the template for your own CV, start from CV_Template_EN.tex or
+%  CV_Template_DE.tex instead of this file.
+%==============================================================================
+\documentclass{my_cv}
+\title{CV Template Showcase}
+\author{CV Template}
+\usepackage[a4paper, left=2em, right=2.5em, top=2.5em, bottom=2em]{geometry}
+\usepackage{multicol}
+\setlength{\columnsep}{0cm}
+\usepackage{xcolor}
+\usepackage{fontspec}
+\usepackage{setspace}
+\usepackage[none]{hyphenat}
+\usepackage{changepage}
+\usepackage{hyperref}
+\usepackage{fontawesome5}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{tabularx}
+\usepackage{eso-pic}
+
+\defaultfontfeatures{LetterSpace=2.5}
+
+\hypersetup{
+    unicode=true,
+    colorlinks=true,
+    urlcolor=black,
+    pdftitle={CV Template (English and German) - Showcase},
+}
+
+\setmainfont{ArialMT}[
+    Path=./fonts/,
+    Extension = .ttf,
+    UprightFont=*-Light,
+    BoldFont=*-Medium,
+    ItalicFont=*-Italic,
+    ItalicFeatures={
+        SmallCapsFont=*-Italic,
+    },
+    BoldFeatures={
+        SmallCapsFont=*-Medium,
+    },
+    SmallCapsFont=*-Medium,
+    ]
+
+%--- Same helpers as in the templates ------------------------------------------
+\DeclareRobustCommand{\ph}[1]{\textcolor{red}{[#1]}}
+\newcommand{\level}[1]{%
+  $\ifcase#1\relax \circ\circ\circ\ \circ
+   \or \bullet\circ\circ\ \circ
+   \or \bullet\bullet\circ\ \circ
+   \or \bullet\bullet\bullet\ \circ
+   \else \bullet\bullet\bullet\ \bullet\fi$}
+\newcommand{\photofile}{example_avatar.png}
+
+%--- Showcase-only helpers -----------------------------------------------------
+% Small grey note at the bottom of the current page.
+\newcommand{\pageNote}[1]{%
+  \AddToShipoutPictureFG*{\AtPageLowerLeft{%
+    \put(\LenToUnit{2em},\LenToUnit{0.7em}){\color{gray}\scriptsize #1}}}}
+% One row of the guide table: section name | help text
+\newcommand{\guideRow}[2]{\textbf{#1} & #2 \\[0.4em]}
+
+\begin{document}
+\raggedright
+
+\begin{spacing}{1.25}
+\begin{justify}
+
+%##############################################################################
+%  PAGE 1  —  GUIDE
+%##############################################################################
+\headerSection{\badge{flashyGreen}{\Large {\textbf{CV Template | English \& Deutsch}}}~~\xhrulefill{black}{0.5em}}
+
+{\large A clean, two-page CV in LaTeX, ready in two languages with exactly the same layout.}
+
+\vspace{0.5em}
+\begin{itemize}
+    \item \textbf{Two versions:} \texttt{CV\_Template\_EN.tex} (English) and \texttt{CV\_Template\_DE.tex} (German).
+    \item \textbf{Easy to fill in:} every field is a placeholder like \ph{Job Title}. Anything you have not filled in yet shows up in red.
+    \item \textbf{Help built in:} comments starting with \texttt{\% >>>} explain each section. They never appear in the PDF.
+    \item \textbf{No installation needed:} upload the folder to Overleaf and compile with \textbf{XeLaTeX}.
+\end{itemize}
+
+\cvSection{How to fill in each section}
+\begin{adjustwidth}{1em}{0em}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{14.2cm}@{}}
+\guideRow{1. Header}{Two job titles that match the jobs you apply for. A professional photo (\texttt{photo.jpg}), your name, and a profile of 3--5 sentences: who you are, your years of experience, your main expertise and your strengths. Delete any contact line you do not want to show.}
+\guideRow{2. Work Experience}{Newest job first. Use the \emph{detailed} entry (two areas of work) for your main job and the \emph{short} entry (one task list) for earlier ones. Keep 2--3 bullets per list and write each as \textbf{Topic:} what you did and the result. Use numbers where you can (\emph{``cut downtime by 25\,\%''}). The \badge{techSageGreen}{Tech Stack} line lists the tools you used in that job.}
+\guideRow{3. Professional Development}{Courses, trainings, bootcamps and language courses. Write \emph{Present} for anything that is still running.}
+\guideRow{4. Education}{Highest degree first. Add the title of your thesis or dissertation if it fits the job.}
+\guideRow{5. Skills}{\textbf{Languages} with \emph{Native} or a CEFR level (A1--C2). \textbf{Programming} rated with \texttt{\textbackslash level\{1\}} to \texttt{\textbackslash level\{4\}}: Python \level{4}. Up to three more categories that you name yourself (for example Tools or Methods), with no more than 6 skills each. Rate yourself honestly.}
+\guideRow{6. Certifications}{Group certificates by topic and separate them with $\bullet$. Optional: you can hide the whole section.}
+\guideRow{7. Voluntary Activities}{Role, place and dates, plus the name of the organization or event.}
+\end{tabular}
+\end{adjustwidth}
+
+\cvSection{Quick start}
+\begin{adjustwidth}{1em}{0em}
+\begin{enumerate}
+    \item Download the repository as a ZIP (\textbf{Code $\rightarrow$ Download ZIP}).
+    \item In Overleaf, click \textbf{New Project $\rightarrow$ Upload Project} and choose the ZIP.
+    \item Under \textbf{Menu $\rightarrow$ Settings}, set \textbf{Compiler} to \textbf{XeLaTeX} and \textbf{Main document} to the English or German file.
+    \item Replace every red placeholder, add your photo, click \textbf{Recompile} and download your PDF.
+\end{enumerate}
+\textbf{General tips:} keep it to two pages at most, use one date format (MM/YYYY) everywhere, and delete every block you do not need.
+\end{adjustwidth}
+
+\cvSection{Kurz auf Deutsch}
+\begin{adjustwidth}{1em}{0em}
+Die deutsche Vorlage \texttt{CV\_Template\_DE.tex} hat genau denselben Aufbau. Ersetzen Sie jeden roten Platzhalter durch Ihre Angaben, lesen Sie die Hinweise in den Kommentaren \texttt{\% >>>} und kompilieren Sie mit \textbf{XeLaTeX}. Die folgenden Seiten zeigen ein ausgefülltes Beispiel auf Englisch und auf Deutsch.
+\end{adjustwidth}
+
+\vfill
+{\color{gray}\small The next pages show the template filled in for a fictional person: Alice, a data scientist in AI, with names borrowed from \emph{Alice in Wonderland}. All names, companies, universities, addresses and contact details are invented.}
+
+\clearpage
+%##############################################################################
+%  PAGE 2  —  ENGLISH EXAMPLE
+%##############################################################################
+\pageNote{Example CV with fictional data \textbullet{} made with CV\_Template\_EN.tex}
+
+\headerSection{\badge{flashyGreen}{\Large {\textbf{Data Scientist | AI Engineer}}}~~\xhrulefill{black}{0.5em}}
+\vspace{-0.5em}
+\begin{minipage}[t]{0.3\textwidth}
+    \raisebox{-0.9\height}{\includegraphics[width=4.5cm,keepaspectratio]{\photofile}} \\
+    \headerSection{\Huge \textbf{Alice \newline Wonder}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.65\textwidth}
+    \begin{spacing}{1.25}
+        Data scientist with 6 years of experience in artificial intelligence, from language models to computer vision. I combine a Ph.D. in physics with hands-on AI engineering, from data pipelines to models in production. Like my namesake, I am curious enough to follow every question down the rabbit hole, and I bring back clear, measurable answers for non-technical teams.\\
+        \cvParagraph{\faPhone{} +49 11 11011 101 \\
+    \faEnvelope{} \href{mailto:alice.wonder@example.com}{alice.wonder@example.com} \\
+    \faMapMarker{} Rabbit Hole Lane 7, 10115 Wonderland }
+        \faFlag{} Nationality: German\\
+        \faLinkedin{} \href{https://example.com}{/alice-wonder-example} \\
+        \faXing{} \href{https://example.com}{/Alice\_Wonder\_Example} \\
+        \faGithub{} \href{https://example.com}{/alice-wonder-example}
+    \end{spacing}
+\end{minipage}
+\vspace{-0.7em}
+
+%--- Work Experience -----------------------------------------------------------
+\cvSection{Work Experience}
+\begin{adjustwidth}{2em}{0em}
+
+\positionAndCompanyLine{Senior Data Scientist -- AI}{Cheshire Cat AI GmbH}{03/2022 - Present}
+\vspace{-0.7em}
+\begin{flushleft}{\badge{roleGrayBlue}{Worked in 2 main areas:}}\end{flushleft}
+\textbf{1. Artificial Intelligence and Machine Learning}
+\begin{itemize}
+    \item \textbf{AI assistant:} Built an assistant based on a large language model (LLM) that answers questions about 50,000 internal documents and cut search time by 40\,\%.
+    \item \textbf{Computer vision:} Trained image models that detect product defects and reduced customer returns by 15\,\%.
+    \item \textbf{MLOps:} Brought models into production with Docker and CI/CD pipelines, including automated monitoring.
+\end{itemize}
+\textbf{2. Collaboration and Leadership}
+\begin{itemize}
+    \item \textbf{Mentoring:} Coached three junior data scientists through code reviews and pair programming.
+    \item \textbf{Stakeholders:} Presented monthly AI results to the management team and defined new KPIs with them.
+\end{itemize}
+\techStackList{Python, PyTorch, Hugging Face, LangChain, SQL, Docker, Azure ML.}
+
+\positionAndCompanyLine{Data Analyst}{Mad Hatter Analytics AG}{10/2019 - 02/2022}
+\vspace{-0.7em}
+\begin{flushleft}{\badge{roleGrayBlue}{Tasks}}\end{flushleft}
+\vspace{-0.7em}
+\begin{itemize}
+    \item \textbf{Reporting:} Automated weekly energy reports and saved 6 hours of manual work per week.
+    \item \textbf{Data quality:} Introduced validation checks for 2 million meter readings per day.
+    \item \textbf{Analysis:} Found load patterns that supported the launch of a new dynamic tariff.
+\end{itemize}
+\techStackList{Python, pandas, SQL, Tableau, Git.}
+
+\end{adjustwidth}
+
+%--- Professional Development --------------------------------------------------
+\cvSection{Professional Development}
+\begin{adjustwidth}{2em}{0em}
+
+\positionAndCompanyLine{AI Engineering Program}{White Rabbit Academy}{01/2025 - Present}
+\vspace{-0.7em}
+\begin{itemize}
+    \item Completed: Deep Learning, MLOps Fundamentals, Cloud Architecture.
+    \item Current: Large Language Models in Practice (since 09/2026).
+\end{itemize}
+\vspace{-2em}
+\positionAndCompanyLine{Business Spanish (B1 level)}{Caterpillar Language School}{02/2026 - Present}
+
+\end{adjustwidth}
+
+\clearpage
+\pageNote{Example CV with fictional data \textbullet{} made with CV\_Template\_EN.tex}
+%--- Education -----------------------------------------------------------------
+\cvSection{Education}
+\begin{adjustwidth}{2em}{0em}
+
+\positionAndCompanyLine{Ph.D. \textendash{} Physics}{University of Wonderland}{10/2015 - 09/2019}
+\vspace{-0.7em}
+\begin{itemize}
+    \item Title: Dr. rer. nat.
+    \vspace{-0.3em}
+    \item Subject: Computational Physics
+    \vspace{-0.3em}
+    \item Dissertation Title: Deep learning methods for anomaly detection in detector data
+\end{itemize}
+\vspace{-2.0em}
+\positionAndCompanyLine{M.Sc. \textendash{} Physics}{Looking-Glass Institute of Technology}{10/2013 - 09/2015}
+\vspace{-0.7em}
+\begin{itemize}
+    \item Subject: Statistical Physics
+    \vspace{-0.3em}
+    \item Thesis Title: Monte Carlo simulation of phase transitions in magnetic systems
+\end{itemize}
+
+\end{adjustwidth}
+
+%--- Skills --------------------------------------------------------------------
+\vspace{-1.7em}
+\cvSection{Skills}
+\vspace{-0.7em}
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\bfseries\raggedright}p{3cm} p{14.8cm}}
+
+Languages &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+German: Native & English: C1 & Spanish: B1 \\ & & \\
+\end{tabular} \\
+
+Programming &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+Python \level{4} &
+SQL \level{4} &
+R \level{3} \\
+Bash \level{3} &
+C++ \level{2} &
+Java \level{1} \\ & & \\
+\end{tabular} \\
+
+AI \& Machine Learning &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+LLMs \& NLP \level{4} &
+Deep Learning \level{4} &
+Computer Vision \level{3} \\
+Statistics \level{4} &
+Forecasting \level{3} &
+A/B Testing \level{2} \\ & & \\
+\end{tabular} \\
+
+Data \& Cloud Tools &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+Git \level{4} &
+Docker \level{3} &
+Azure ML \level{3} \\
+Power BI \level{3} &
+Airflow \level{2} &
+Spark \level{2} \\ & & \\
+\end{tabular} \\
+
+Ways of Working &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+Scrum \level{3} &
+Jira \level{3} &
+Mentoring \level{3} \\ & & \\
+\end{tabular} \\
+
+\end{tabular}
+\end{table}
+
+%--- Certifications ------------------------------------------------------------
+\vspace{-1.7em}
+\cvSection{Certifications}
+\vspace{-0.7em}
+\begin{adjustwidth}{1em}{0em}
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\bfseries}p{5cm} p{12.8cm}}
+Cloud \& MLOps & Azure Data Scientist Associate $\bullet$ Docker Certified Associate \\
+Project Management & Professional Scrum Master I \\
+Data Visualization & Tableau Desktop Specialist \\
+\end{tabular}
+\end{table}
+\end{adjustwidth}
+\vspace{-3.7em}
+
+%--- Voluntary Activities ------------------------------------------------------
+\cvSection{Voluntary Activities}
+\begin{adjustwidth}{2em}{0em}
+
+\positionAndCompanyLine{Mentor}{Online}{05/2023 - Present}
+\vspace{-0.8em}
+Down the Rabbit Hole Mentoring Network
+\vspace{-1.2em}
+\positionAndCompanyLine{Organizer}{Wonderland}{01/2021 - 12/2023}
+\vspace{-0.8em}
+Mad Tea Party AI Meetup
+\vspace{-1.2em}
+\positionAndCompanyLine{Student Representative}{University of Wonderland}{10/2014 - 09/2016}
+\vspace{-0.8em}
+Caucus Race Student Council (Physics)
+
+\end{adjustwidth}
+
+\clearpage
+%##############################################################################
+%  PAGE 3  —  GERMAN EXAMPLE
+%##############################################################################
+\pageNote{Beispiel-Lebenslauf mit erfundenen Daten \textbullet{} erstellt mit CV\_Template\_DE.tex}
+
+\headerSection{\badge{flashyGreen}{\Large {\textbf{Data Scientist | AI Engineer}}}~~\xhrulefill{black}{0.5em}}
+\vspace{-0.5em}
+\begin{minipage}[t]{0.3\textwidth}
+    \raisebox{-0.9\height}{\includegraphics[width=4.5cm,keepaspectratio]{\photofile}} \\
+    \headerSection{\Huge \textbf{Alice \newline Wonder}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.65\textwidth}
+    \begin{spacing}{1.25}
+        Data Scientist mit 6 Jahren Erfahrung in künstlicher Intelligenz, von Sprachmodellen bis Computer Vision. Ich verbinde eine Promotion in Physik mit praktischem AI Engineering, von Datenpipelines bis zu Modellen im Produktivbetrieb. Wie meine Namensvetterin folge ich jeder Frage bis in den Kaninchenbau und bringe klare, messbare Antworten für nicht-technische Teams zurück.\\
+        \cvParagraph{\faPhone{} +49 11 11011 101 \\
+    \faEnvelope{} \href{mailto:alice.wonder@example.com}{alice.wonder@example.com} \\
+    \faMapMarker{} Rabbit Hole Lane 7, 10115 Wonderland }
+        \faFlag{} Staatsangehörigkeit: deutsch\\
+        \faLinkedin{} \href{https://example.com}{/alice-wonder-example} \\
+        \faXing{} \href{https://example.com}{/Alice\_Wonder\_Example} \\
+        \faGithub{} \href{https://example.com}{/alice-wonder-example}
+    \end{spacing}
+\end{minipage}
+\vspace{-0.7em}
+
+%--- Berufserfahrung -----------------------------------------------------------
+\cvSection{Berufserfahrung}
+\begin{adjustwidth}{2em}{0em}
+
+\positionAndCompanyLine{Senior Data Scientist -- AI}{Cheshire Cat AI GmbH}{03/2022 - heute}
+\vspace{-0.7em}
+\begin{flushleft}{\badge{roleGrayBlue}{Erfahrung in 2 Hauptbereichen:}}\end{flushleft}
+\textbf{1. Künstliche Intelligenz und Machine Learning}
+\begin{itemize}
+    \item \textbf{KI-Assistent:} Einen Assistenten auf Basis eines großen Sprachmodells (LLM) entwickelt, der Fragen zu 50.000 internen Dokumenten beantwortet, und die Suchzeit um 40\,\% verkürzt.
+    \item \textbf{Computer Vision:} Bildmodelle trainiert, die Produktfehler erkennen, und die Retouren um 15\,\% gesenkt.
+    \item \textbf{MLOps:} Modelle mit Docker und CI/CD-Pipelines in den Produktivbetrieb gebracht, inklusive automatischem Monitoring.
+\end{itemize}
+\textbf{2. Zusammenarbeit und Führung}
+\begin{itemize}
+    \item \textbf{Mentoring:} Drei Junior Data Scientists durch Code-Reviews und Pair Programming begleitet.
+    \item \textbf{Stakeholder:} Monatliche KI-Ergebnisse vor der Geschäftsleitung präsentiert und gemeinsam neue KPIs festgelegt.
+\end{itemize}
+\techStackList{Python, PyTorch, Hugging Face, LangChain, SQL, Docker, Azure ML.}
+
+\positionAndCompanyLine{Datenanalystin}{Mad Hatter Analytics AG}{10/2019 - 02/2022}
+\vspace{-0.7em}
+\begin{flushleft}{\badge{roleGrayBlue}{Aufgaben}}\end{flushleft}
+\vspace{-0.7em}
+\begin{itemize}
+    \item \textbf{Reporting:} Wöchentliche Energieberichte automatisiert und 6 Stunden manuelle Arbeit pro Woche eingespart.
+    \item \textbf{Datenqualität:} Prüfregeln für 2 Millionen Zählerstände pro Tag eingeführt.
+    \item \textbf{Analyse:} Lastmuster erkannt, die die Einführung eines dynamischen Tarifs unterstützt haben.
+\end{itemize}
+\techStackList{Python, pandas, SQL, Tableau, Git.}
+
+\end{adjustwidth}
+
+%--- Berufliche Weiterbildung --------------------------------------------------
+\cvSection{Berufliche Weiterbildung}
+\begin{adjustwidth}{2em}{0em}
+
+\positionAndCompanyLine{AI Engineering Program}{White Rabbit Academy}{01/2025 - heute}
+\vspace{-0.7em}
+\begin{itemize}
+    \item Abgeschlossen: Deep Learning, MLOps-Grundlagen, Cloud-Architektur.
+    \item Aktuell: Large Language Models in der Praxis (seit 09/2026).
+\end{itemize}
+\vspace{-2em}
+\positionAndCompanyLine{Wirtschaftsspanisch (Niveau B1)}{Caterpillar Language School}{02/2026 - heute}
+
+\end{adjustwidth}
+
+\clearpage
+\pageNote{Beispiel-Lebenslauf mit erfundenen Daten \textbullet{} erstellt mit CV\_Template\_DE.tex}
+%--- Akademische Ausbildung ----------------------------------------------------
+\cvSection{Akademische Ausbildung}
+\begin{adjustwidth}{2em}{0em}
+
+\positionAndCompanyLine{Promotion \textendash{} Physik}{Universität Wonderland}{10/2015 - 09/2019}
+\vspace{-0.7em}
+\begin{itemize}
+    \item Titel: Dr. rer. nat.
+    \vspace{-0.3em}
+    \item Bereich: Computational Physics
+    \vspace{-0.3em}
+    \item Thema: Deep-Learning-Methoden zur Anomalieerkennung in Detektordaten
+\end{itemize}
+\vspace{-2.0em}
+\positionAndCompanyLine{Master of Science \textendash{} Physik}{Looking-Glass Institute of Technology}{10/2013 - 09/2015}
+\vspace{-0.7em}
+\begin{itemize}
+    \item Bereich: Statistische Physik
+    \vspace{-0.3em}
+    \item Abschlussarbeit: Monte-Carlo-Simulation von Phasenübergängen in magnetischen Systemen
+\end{itemize}
+
+\end{adjustwidth}
+
+%--- Kompetenzen ---------------------------------------------------------------
+\vspace{-1.7em}
+\cvSection{Kompetenzen}
+\vspace{-0.7em}
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\bfseries\raggedright}p{3.8cm} p{14.0cm}}
+
+Sprachen &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+Deutsch: Muttersprache & Englisch: C1 & Spanisch: B1 \\ & & \\
+\end{tabular} \\
+
+Programmiersprachen &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+Python \level{4} &
+SQL \level{4} &
+R \level{3} \\
+Bash \level{3} &
+C++ \level{2} &
+Java \level{1} \\ & & \\
+\end{tabular} \\
+
+KI \& Machine Learning &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+LLMs \& NLP \level{4} &
+Deep Learning \level{4} &
+Computer Vision \level{3} \\
+Statistik \level{4} &
+Prognosen \level{3} &
+A/B-Tests \level{2} \\ & & \\
+\end{tabular} \\
+
+Daten- \& Cloud-Tools &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+Git \level{4} &
+Docker \level{3} &
+Azure ML \level{3} \\
+Power BI \level{3} &
+Airflow \level{2} &
+Spark \level{2} \\ & & \\
+\end{tabular} \\
+
+Arbeitsweise &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+Scrum \level{3} &
+Jira \level{3} &
+Mentoring \level{3} \\ & & \\
+\end{tabular} \\
+
+\end{tabular}
+\end{table}
+
+%--- Zertifikate ---------------------------------------------------------------
+\vspace{-1.7em}
+\cvSection{Zertifikate}
+\vspace{-0.7em}
+\begin{adjustwidth}{1em}{0em}
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\bfseries}p{5cm} p{12.8cm}}
+Cloud \& MLOps & Azure Data Scientist Associate $\bullet$ Docker Certified Associate \\
+Projektmanagement & Professional Scrum Master I \\
+Datenvisualisierung & Tableau Desktop Specialist \\
+\end{tabular}
+\end{table}
+\end{adjustwidth}
+\vspace{-3.7em}
+
+%--- Zusätzliche Tätigkeiten ---------------------------------------------------
+\cvSection{Zusätzliche Tätigkeiten}
+\begin{adjustwidth}{2em}{0em}
+
+\positionAndCompanyLine{Mentorin}{Online}{05/2023 - heute}
+\vspace{-0.8em}
+Down the Rabbit Hole Mentoring Network
+\vspace{-1.2em}
+\positionAndCompanyLine{Organisatorin}{Wonderland}{01/2021 - 12/2023}
+\vspace{-0.8em}
+Mad Tea Party AI Meetup
+\vspace{-1.2em}
+\positionAndCompanyLine{Studierendenvertretung}{Universität Wonderland}{10/2014 - 09/2016}
+\vspace{-0.8em}
+Caucus Race Fachschaft Physik
+
+\end{adjustwidth}
+
+\end{justify}
+\end{spacing}
+
+\end{document}

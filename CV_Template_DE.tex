@@ -1,0 +1,343 @@
+% !TeX program = xelatex
+%==============================================================================
+%  LEBENSLAUF-VORLAGE  —  DEUTSCHE VERSION
+%------------------------------------------------------------------------------
+%  ANLEITUNG
+%  1. Ersetzen Sie jedes \ph{...} durch Ihren eigenen Text, z. B.
+%        \ph{Berufsbezeichnung}   ->   Datenanalystin
+%     Nicht ausgefüllte Platzhalter erscheinen im PDF als [roter Text in
+%     Klammern], damit Sie sofort sehen, was noch fehlt.
+%  2. Zeilen, die mit "% >>>" beginnen, sind Hinweise. Sie erscheinen nicht
+%     im PDF und können nach dem Ausfüllen gelöscht werden.
+%  3. Legen Sie Ihr Foto neben diese Datei und nennen Sie es "photo.jpg"
+%     (oder ändern Sie den Dateinamen unten bei "Foto-Hilfe").
+%     Ohne Foto wird ein grauer Platzhalter angezeigt.
+%  4. Mit XeLaTeX kompilieren:   xelatex CV_Template_DE.tex
+%  5. Löschen Sie nicht benötigte Zeilen, Punkte oder Einträge. Für weitere
+%     Einträge kopieren Sie einen Block (jeder Block ist mit einer
+%     gestrichelten Kommentarzeile markiert).
+%  Die englische Version (CV_Template_EN.tex) hat genau denselben Aufbau.
+%==============================================================================
+\documentclass{my_cv}
+\title{Lebenslauf}
+\author{Vorname Nachname}
+\date{Monat Jahr}
+\usepackage[a4paper, left=2em, right=2.5em, top=2.5em, bottom=2em]{geometry}
+\usepackage{multicol}
+\setlength{\columnsep}{0cm}
+\usepackage{xcolor}
+\usepackage{fontspec}
+\usepackage{setspace}
+\usepackage{lipsum}
+\usepackage[none]{hyphenat}
+\usepackage{changepage}
+\usepackage{hyperref}
+\usepackage{fontawesome5}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{tabularx}
+
+\defaultfontfeatures{LetterSpace=2.5}
+
+\hypersetup{
+    unicode=true,
+    colorlinks=true,
+    urlcolor=black,
+}
+
+\setmainfont{ArialMT}[
+    Path=./fonts/,
+    Extension = .ttf,
+    UprightFont=*-Light,
+    BoldFont=*-Medium,
+    ItalicFont=*-Italic,
+    ItalicFeatures={
+        SmallCapsFont=*-Italic,
+    },
+    BoldFeatures={
+        SmallCapsFont=*-Medium,
+    },
+    SmallCapsFont=*-Medium,
+    ]
+
+%--- Platzhalter-Hilfe ---------------------------------------------------------
+% >>> Zeigt einen Platzhalter als [roten Text]. Ersetzen Sie jedes \ph{...}.
+\DeclareRobustCommand{\ph}[1]{\textcolor{red}{[#1]}}
+
+%--- Kenntnisstand-Hilfe -------------------------------------------------------
+% >>> Schreiben Sie \level{1} ... \level{4} hinter eine Kompetenz,
+% >>> um 1 bis 4 ausgefüllte Punkte anzuzeigen.
+% >>> Beispiel:  Python \level{3}   ->   Python ●●●○
+\newcommand{\level}[1]{%
+  $\ifcase#1\relax \circ\circ\circ\ \circ
+   \or \bullet\circ\circ\ \circ
+   \or \bullet\bullet\circ\ \circ
+   \or \bullet\bullet\bullet\ \circ
+   \else \bullet\bullet\bullet\ \bullet\fi$}
+
+%--- Foto-Hilfe ----------------------------------------------------------------
+% >>> Ändern Sie "photo.jpg" in den Dateinamen Ihres Fotos.
+\newcommand{\photofile}{photo.jpg}
+
+\begin{document}
+\raggedright
+
+\begin{spacing}{1.25}
+\begin{justify}
+
+%==============================================================================
+%  KOPFBEREICH
+%==============================================================================
+% >>> Ihre zwei Berufsbezeichnungen, getrennt durch " | ". Die schwarze Linie
+% >>> füllt automatisch den Platz nach dem grünen Feld.
+\headerSection{\badge{flashyGreen}{\Large {\textbf{\ph{Berufsbezeichnung 1} | \ph{Berufsbezeichnung 2}}}}~~\xhrulefill{black}{0.5em}}
+% >>> Space between the title line and the photo/profile. More negative = closer.
+\vspace{-0.5em}
+\begin{minipage}[t]{0.3\textwidth}  % Linke Spalte: Foto und Name
+    \IfFileExists{\photofile}
+      {\raisebox{-0.9\height}{\includegraphics[width=4.5cm,keepaspectratio]{\photofile}}}
+      {\raisebox{-0.9\height}{\colorbox{lightGray}{\parbox[c][5.5cm][c]{4.2cm}{\centering \ph{Ihr Foto}}}}} \\
+    % >>> Vorname(n) in der ersten Zeile, Nachname in der zweiten Zeile.
+    % >>> Pronomen sind optional: "\newline {\small \ph{PRONOMEN}}" ggf. löschen.
+    \headerSection{\Huge \textbf{\ph{Vorname} \newline \ph{Nachname}}\newline {\small \ph{PRONOMEN}}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.65\textwidth}   % Rechte Spalte: Profil und Kontakt
+    \begin{spacing}{1.25}
+        % >>> PROFIL: 3-5 Sätze darüber, wer Sie sind, Ihre Erfahrung,
+        % >>> Ihre wichtigsten Kenntnisse und Ihre Stärken.
+        % >>> Beispiel: "Datenanalystin mit 5 Jahren Erfahrung in ...
+        % >>> Meine Kenntnisse umfassen ... Meine Stärke liegt in ..."
+        \ph{Kurzes berufliches Profil: wer Sie sind, Ihre Berufserfahrung in Jahren, Ihre wichtigsten Fachgebiete und Ihre Stärken. Maximal 3--5 Sätze.}\\
+        % >>> KONTAKT: Löschen Sie Zeilen, die Sie nicht angeben möchten.
+        \cvParagraph{\faPhone{} \ph{+00 000 0000000} \\
+    \faEnvelope{} \href{mailto:ihre.email@beispiel.de}{\ph{ihre.email@beispiel.de}} \\
+    \faMapMarker{} \ph{Straße und Hausnummer, PLZ Ort} }
+        \faFlag{} Staatsangehörigkeit: \ph{Ihre Staatsangehörigkeit}\\
+        % >>> Ersetzen Sie die Links UND den sichtbaren Text dahinter.
+        \faLinkedin{} \href{https://www.linkedin.com/in/ihr-profil/}{\ph{/ihr-profil}} \\
+        \faXing{} \href{https://www.xing.com/profile/Ihr_Profil}{\ph{/Ihr\_Profil}} \\
+        \faGithub{} \href{https://github.com/ihr-benutzername}{\ph{/ihr-benutzername}}
+    \end{spacing}
+\end{minipage}
+\vspace{-0.7em}
+
+%==============================================================================
+%  BERUFSERFAHRUNG
+%  >>> Stellen vom neuesten zum ältesten Eintrag auflisten.
+%  >>> \positionAndCompanyLine{Position}{Unternehmen / Organisation}{MM/JJJJ - MM/JJJJ}
+%==============================================================================
+\cvSection{Berufserfahrung}
+\begin{adjustwidth}{2em}{0em}
+
+%---------------------------------------------------------------- Stelle 1 ----
+% >>> Ausführlicher Eintrag: für eine Stelle mit mehreren Aufgabenbereichen.
+\positionAndCompanyLine{\ph{Position}}{\ph{Unternehmen / Organisation}}{\ph{MM/JJJJ} - \ph{MM/JJJJ}}
+\vspace{-0.7em}
+\begin{flushleft}{\badge{roleGrayBlue}{\ph{Erfahrung in 2 Hauptbereichen:}}}\end{flushleft}
+% >>> Bereich 1: Ihre wichtigsten fachlichen oder technischen Aufgaben.
+\textbf{1. \ph{Aufgabenbereich 1, z. B. Forschung und Entwicklung}}
+\begin{itemize}
+    % >>> Format: \item \textbf{Thema:} Was Sie getan haben, wie, und mit welchem Ergebnis.
+    \item \textbf{\ph{Thema 1}:} \ph{Beschreiben Sie Ihre Tätigkeit und Ihr Ergebnis.}
+    \item \textbf{\ph{Thema 2}:} \ph{Beschreiben Sie Ihre Tätigkeit und Ihr Ergebnis.}
+    \item \textbf{\ph{Thema 3}:} \ph{Beschreiben Sie Ihre Tätigkeit und Ihr Ergebnis.}
+\end{itemize}
+% >>> Bereich 2: z. B. Teamarbeit, Führung, Kommunikation, Organisation.
+\textbf{2. \ph{Aufgabenbereich 2, z. B. Zusammenarbeit und Organisation}}
+\begin{itemize}
+    \item \textbf{\ph{Thema 1}:} \ph{Beschreiben Sie Ihre Verantwortung oder Ihren Beitrag.}
+    \item \textbf{\ph{Thema 2}:} \ph{Beschreiben Sie Ihre Verantwortung oder Ihren Beitrag.}
+\end{itemize}
+% >>> Wichtigste Tools und Kenntnisse in dieser Stelle, durch Kommas getrennt.
+\techStackList{\ph{Tool 1, Tool 2, Kenntnis 1, Kenntnis 2, Methode 1.}}
+
+%---------------------------------------------------------------- Stelle 2 ----
+% >>> Kurzer Eintrag: für eine Stelle mit einer einfachen Aufgabenliste.
+\positionAndCompanyLine{\ph{Position}}{\ph{Unternehmen / Organisation}}{\ph{MM/JJJJ} - \ph{MM/JJJJ}}
+\vspace{-0.7em}
+\begin{flushleft}{\badge{roleGrayBlue}{Aufgaben}}\end{flushleft}
+\vspace{-0.7em}
+\begin{itemize}
+    \item \textbf{\ph{Aufgabe 1}:} \ph{Beschreiben Sie die Aufgabe und das Ergebnis.}
+    \item \textbf{\ph{Aufgabe 2}:} \ph{Beschreiben Sie die Aufgabe und das Ergebnis.}
+    \item \textbf{\ph{Aufgabe 3}:} \ph{Beschreiben Sie die Aufgabe und das Ergebnis.}
+\end{itemize}
+\techStackList{\ph{Tool 1, Tool 2, Kenntnis 1, Kenntnis 2.}}
+
+\end{adjustwidth}
+
+%==============================================================================
+%  BERUFLICHE WEITERBILDUNG
+%  >>> Fortbildungen, Kurse, Bootcamps, Sprachkurse, Weiterbildungsphasen.
+%==============================================================================
+\cvSection{Berufliche Weiterbildung}
+\begin{adjustwidth}{2em}{0em}
+
+%--------------------------------------------------------------- Eintrag 1 ----
+\positionAndCompanyLine{\ph{Weiterbildung / Programm}}{\ph{Institut / Anbieter}}{\ph{MM/JJJJ} - heute}
+\vspace{-0.7em}
+\begin{itemize}
+    \item \ph{Abgeschlossene Kurse oder Themen, z. B. Kurs 1, Kurs 2, Kurs 3.}
+    \item \ph{Aktuelles oder geplantes Programm, mit Startdatum und Schwerpunkten.}
+\end{itemize}
+\vspace{-2em}
+%--------------------------------------------------------------- Eintrag 2 ----
+% >>> Einzeiliger Eintrag (ohne Aufzählungspunkte), z. B. ein Sprachkurs.
+\positionAndCompanyLine{\ph{Kursname, z. B. Berufssprachkurs Deutsch (B2)}}{\ph{Institut / Anbieter}}{\ph{MM/JJJJ} - heute}
+
+\end{adjustwidth}
+
+%==============================================================================
+%  AKADEMISCHE AUSBILDUNG
+%  >>> Höchster Abschluss zuerst. Nicht benötigte Punkte löschen.
+%==============================================================================
+\cvSection{Akademische Ausbildung}
+\begin{adjustwidth}{2em}{0em}
+
+%-------------------------------------------------------------- Abschluss 1 ----
+\positionAndCompanyLine{\ph{Abschluss, z. B. Promotion} \textendash{} \ph{Studienfach}}{\ph{Universität}}{\ph{MM/JJJJ} - \ph{MM/JJJJ}}
+\vspace{-0.7em}
+\begin{itemize}
+    \item Titel: \ph{Akademischer Grad, z. B. Dr. rer. nat.}
+    \vspace{-0.3em}
+    \item Bereich: \ph{Schwerpunkt}
+    \vspace{-0.3em}
+    \item Thema: \ph{Titel der Dissertation}
+\end{itemize}
+\vspace{-2.0em}
+%-------------------------------------------------------------- Abschluss 2 ----
+\positionAndCompanyLine{\ph{Abschluss, z. B. Masterstudium} \textendash{} \ph{Studienfach}}{\ph{Universität}}{\ph{MM/JJJJ} - \ph{MM/JJJJ}}
+\vspace{-0.7em}
+\begin{itemize}
+    \item Bereich: \ph{Schwerpunkt}
+    \vspace{-0.3em}
+    \item Abschlussarbeit: \ph{Titel der Abschlussarbeit}
+\end{itemize}
+
+\end{adjustwidth}
+
+%==============================================================================
+%  KOMPETENZEN
+%  >>> Drei Kompetenzen pro Zeile, getrennt durch "&". Jede Zeile endet mit "\\".
+%  >>> Bewerten Sie jede Kompetenz mit \level{1} (Grundkenntnisse)
+%  >>> bis \level{4} (Expertenwissen).
+%  >>> Lassen Sie eine Zelle leer, wenn eine Zeile weniger als drei Einträge hat.
+%  >>> Passen Sie die Kategorien in der linken Spalte an Ihr Fachgebiet an.
+%==============================================================================
+\vspace{-1.7em}
+\cvSection{Kompetenzen}
+\vspace{-0.7em}
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\bfseries\raggedright}p{3.8cm} p{14.0cm}}
+
+%----------------
+% >>> Sprachen: "Muttersprache" oder GER-Niveau (A1, A2, B1, B2, C1, C2).
+Sprachen &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+\ph{Sprache 1}: Muttersprache & \ph{Sprache 2}: \ph{C2} & \ph{Sprache 3}: \ph{B2} \\ & & \\
+\end{tabular} \\
+
+%----------------
+Programmiersprachen &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+\ph{Sprache 1} \level{4} &
+\ph{Sprache 2} \level{3} &
+\ph{Sprache 3} \level{2} \\
+\ph{Sprache 4} \level{3} &
+\ph{Sprache 5} \level{1} &
+\ph{Sprache 6} \level{1} \\ & & \\
+\end{tabular} \\
+
+% >>> Die folgenden Kategorien sind frei wählbar: Ersetzen Sie \ph{Kategorie ...}
+% >>> durch eigene Namen (z. B. Tools, Methoden, Soft Skills). Max. 6 Einträge pro Kategorie.
+%----------------
+\ph{Kategorie 1} &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+\ph{Kenntnis 1} \level{4} &
+\ph{Kenntnis 2} \level{4} &
+\ph{Kenntnis 3} \level{3} \\
+\ph{Kenntnis 4} \level{3} &
+\ph{Kenntnis 5} \level{2} &
+\ph{Kenntnis 6} \level{2} \\ & & \\
+\end{tabular} \\
+
+%----------------
+\ph{Kategorie 2} &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+\ph{Kenntnis 1} \level{4} &
+\ph{Kenntnis 2} \level{3} &
+\ph{Kenntnis 3} \level{3} \\
+\ph{Kenntnis 4} \level{2} &
+\ph{Kenntnis 5} \level{2} &
+\ph{Kenntnis 6} \level{1} \\ & & \\
+\end{tabular} \\
+
+%----------------
+\ph{Kategorie 3} &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+\ph{Kenntnis 1} \level{3} &
+\ph{Kenntnis 2} \level{2} &
+\ph{Kenntnis 3} \level{1} \\ & & \\
+\end{tabular} \\
+
+\end{tabular}
+\end{table}
+
+%==============================================================================
+%  ZERTIFIKATE  (optional)
+%  >>> Um diesen Abschnitt AUSZUBLENDEN, fügen Sie vor "\cvSection{Zertifikate}" die Zeile "\iffalse"
+%  >>> und nach dem letzten "\vspace" des Abschnitts die Zeile "\fi" ein.
+%  >>> Linke Spalte: Thema. Rechte Spalte: Zertifikate, getrennt durch $\bullet$.
+%==============================================================================
+\vspace{-1.7em}
+\cvSection{Zertifikate}
+\vspace{-0.7em}
+\begin{adjustwidth}{1em}{0em}
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\bfseries}p{5cm} p{12.8cm}}  % Thema + Zertifikate
+\ph{Thema 1} & \ph{Zertifikat 1} $\bullet$ \ph{Zertifikat 2} $\bullet$ \ph{Zertifikat 3} \\
+\ph{Thema 2} & \ph{Zertifikat 1} \\
+\raggedright \ph{Thema 3} & \ph{Zertifikat 1} $\bullet$ \ph{Zertifikat 2} \\
+\ph{Thema 4} & \ph{Zertifikat 1} $\bullet$ \ph{Zertifikat 2} $\bullet$ \ph{Zertifikat 3} \\
+\end{tabular}
+\end{table}
+\end{adjustwidth}
+\vspace{-3.7em}
+
+%==============================================================================
+%  ZUSÄTZLICHE TÄTIGKEITEN
+%  >>> Ehrenamt, Vereine, Komitees, Studierendenvertretungen.
+%  >>> Zeile 1: \positionAndCompanyLine{Rolle}{Ort / Institution}{Zeitraum}
+%  >>> Zeile 2: Name der Organisation oder Veranstaltung.
+%==============================================================================
+\cvSection{Zusätzliche Tätigkeiten}
+\begin{adjustwidth}{2em}{0em}
+
+\positionAndCompanyLine{\ph{Rolle}}{\ph{Ort / Institution}}{\ph{MM/JJJJ} - heute}
+\vspace{-0.8em}
+\ph{Name der Organisation oder Veranstaltung}
+\vspace{-1.2em}
+\positionAndCompanyLine{\ph{Rolle}}{\ph{Ort / Institution}}{\ph{MM/JJJJ} - \ph{MM/JJJJ}}
+\vspace{-0.8em}
+\ph{Name der Organisation oder Veranstaltung}
+\vspace{-1.2em}
+\positionAndCompanyLine{\ph{Rolle}}{\ph{Ort / Institution}}{\ph{MM/JJJJ} - \ph{MM/JJJJ}}
+\vspace{-0.8em}
+\ph{Name der Organisation oder Veranstaltung}
+\vspace{-1.2em}
+\positionAndCompanyLine{\ph{Rolle}}{\ph{Ort / Institution}}{\ph{MM/JJJJ}}
+\vspace{-0.8em}
+\ph{Name der Organisation oder Veranstaltung}
+
+\end{adjustwidth}
+
+\end{justify}
+\end{spacing}
+
+\end{document}

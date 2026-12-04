@@ -1,0 +1,340 @@
+% !TeX program = xelatex
+%==============================================================================
+%  CV TEMPLATE  —  ENGLISH VERSION
+%------------------------------------------------------------------------------
+%  HOW TO USE
+%  1. Replace every \ph{...} with your own text, e.g.
+%        \ph{Job Title}   ->   Data Analyst
+%     In the PDF, unfilled placeholders are shown as [red text in brackets],
+%     so you can easily see what is still missing.
+%  2. Lines starting with "% >>>" are instructions. You can delete them
+%     when you are done; they never appear in the PDF.
+%  3. Put your photo next to this file and name it "photo.jpg"
+%     (or change the file name in the HEADER section below).
+%     If no photo is found, a grey placeholder box is shown instead.
+%  4. Compile with XeLaTeX:   xelatex CV_Template_EN.tex
+%  5. Delete any line, bullet or entry you do not need, and copy a block
+%     to add more entries (each block is marked with a dashed comment line).
+%  The German version (CV_Template_DE.tex) has exactly the same structure.
+%==============================================================================
+\documentclass{my_cv}
+\title{Resume}
+\author{Your Full Name}
+\date{Month Year}
+\usepackage[a4paper, left=2em, right=2.5em, top=2.5em, bottom=2em]{geometry}
+\usepackage{multicol}
+\setlength{\columnsep}{0cm}
+\usepackage{xcolor}
+\usepackage{fontspec}
+\usepackage{setspace}
+\usepackage{lipsum}
+\usepackage[none]{hyphenat}
+\usepackage{changepage}
+\usepackage{hyperref}
+\usepackage{fontawesome5}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{tabularx}
+
+\defaultfontfeatures{LetterSpace=2.5}
+
+\hypersetup{
+    unicode=true,
+    colorlinks=true,
+    urlcolor=black,
+}
+
+\setmainfont{ArialMT}[
+    Path=./fonts/,
+    Extension = .ttf,
+    UprightFont=*-Light,
+    BoldFont=*-Medium,
+    ItalicFont=*-Italic,
+    ItalicFeatures={
+        SmallCapsFont=*-Italic,
+    },
+    BoldFeatures={
+        SmallCapsFont=*-Medium,
+    },
+    SmallCapsFont=*-Medium,
+    ]
+
+%--- Placeholder helper ---------------------------------------------------------
+% >>> Prints a placeholder as [red text]. Replace each \ph{...} with your own text.
+\DeclareRobustCommand{\ph}[1]{\textcolor{red}{[#1]}}
+
+%--- Skill level helper -------------------------------------------------------
+% >>> Write \level{1} ... \level{4} after a skill to show 1 to 4 filled dots.
+% >>> Example:  Python \level{3}   ->   Python ●●●○
+\newcommand{\level}[1]{%
+  $\ifcase#1\relax \circ\circ\circ\ \circ
+   \or \bullet\circ\circ\ \circ
+   \or \bullet\bullet\circ\ \circ
+   \or \bullet\bullet\bullet\ \circ
+   \else \bullet\bullet\bullet\ \bullet\fi$}
+
+%--- Photo helper -------------------------------------------------------------
+% >>> Change "photo.jpg" to the file name of your photo.
+\newcommand{\photofile}{photo.jpg}
+
+\begin{document}
+\raggedright
+
+\begin{spacing}{1.25}
+\begin{justify}
+
+%==============================================================================
+%  HEADER
+%==============================================================================
+% >>> Your two professional titles, separated by " | ". The black line
+% >>> automatically fills the space after the green badge.
+\headerSection{\badge{flashyGreen}{\Large {\textbf{\ph{Job Title 1} | \ph{Job Title 2}}}}~~\xhrulefill{black}{0.5em}}
+% >>> Space between the title line and the photo/profile. More negative = closer.
+\vspace{-0.5em}
+\begin{minipage}[t]{0.3\textwidth}  % Left column: photo and name
+    \IfFileExists{\photofile}
+      {\raisebox{-0.9\height}{\includegraphics[width=4.5cm,keepaspectratio]{\photofile}}}
+      {\raisebox{-0.9\height}{\colorbox{lightGray}{\parbox[c][5.5cm][c]{4.2cm}{\centering \ph{Your Photo}}}}} \\
+    % >>> First name(s) on the first line, last name on the second line.
+    % >>> Pronouns are optional: delete "\newline {\small \ph{PRONOUNS}}" if not needed.
+    \headerSection{\Huge \textbf{\ph{First Name} \newline \ph{Last Name}}\newline {\small \ph{PRONOUNS}}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.65\textwidth}   % Right column: profile and contact
+    \begin{spacing}{1.25}
+        % >>> PROFILE: 3-5 sentences about who you are, your experience,
+        % >>> your main expertise, and what makes you strong.
+        % >>> Example: "I am a data analyst with 5 years of experience in ...
+        % >>> My expertise includes ... My strength is ..."
+        \ph{Short professional profile: who you are, your years of experience, your main areas of expertise, and your key strengths. Keep it to 3--5 sentences.}\\
+        % >>> CONTACT: delete any line you do not want to show.
+        \cvParagraph{\faPhone{} \ph{+00 000 0000000} \\
+    \faEnvelope{} \href{mailto:your.email@example.com}{\ph{your.email@example.com}} \\
+    \faMapMarker{} \ph{Street and Number, Postal Code City} }
+        \faFlag{} Nationality: \ph{Your Nationality}\\
+        % >>> Replace the links AND the visible text after them.
+        \faLinkedin{} \href{https://www.linkedin.com/in/your-profile/}{\ph{/your-profile}} \\
+        \faXing{} \href{https://www.xing.com/profile/Your_Profile}{\ph{/Your\_Profile}} \\
+        \faGithub{} \href{https://github.com/your-username}{\ph{/your-username}}
+    \end{spacing}
+\end{minipage}
+\vspace{-0.7em}
+
+%==============================================================================
+%  WORK EXPERIENCE
+%  >>> List your jobs from newest to oldest.
+%  >>> \positionAndCompanyLine{Job Title}{Company / Organization}{MM/YYYY - MM/YYYY}
+%==============================================================================
+\cvSection{Work Experience}
+\begin{adjustwidth}{2em}{0em}
+
+%------------------------------------------------------------------ Job 1 ----
+% >>> Detailed entry: use this layout for a job with several areas of work.
+\positionAndCompanyLine{\ph{Job Title}}{\ph{Company / Organization}}{\ph{MM/YYYY} - \ph{MM/YYYY}}
+\vspace{-0.7em}
+\begin{flushleft}{\badge{roleGrayBlue}{\ph{Worked in 2 main areas:}}}\end{flushleft}
+% >>> Area 1: your main technical or professional tasks.
+\textbf{1. \ph{Area of Work 1, e.g. Research and Development}}
+\begin{itemize}
+    % >>> Format: \item \textbf{Topic:} What you did, how, and the result.
+    \item \textbf{\ph{Topic 1}:} \ph{Describe what you did and what you achieved.}
+    \item \textbf{\ph{Topic 2}:} \ph{Describe what you did and what you achieved.}
+    \item \textbf{\ph{Topic 3}:} \ph{Describe what you did and what you achieved.}
+\end{itemize}
+% >>> Area 2: e.g. teamwork, leadership, communication, organization.
+\textbf{2. \ph{Area of Work 2, e.g. Collaboration and Management}}
+\begin{itemize}
+    \item \textbf{\ph{Topic 1}:} \ph{Describe your responsibility or contribution.}
+    \item \textbf{\ph{Topic 2}:} \ph{Describe your responsibility or contribution.}
+\end{itemize}
+% >>> Main tools and skills used in this job, separated by commas.
+\techStackList{\ph{Tool 1, Tool 2, Skill 1, Skill 2, Method 1.}}
+
+%------------------------------------------------------------------ Job 2 ----
+% >>> Short entry: use this layout for a job with one list of tasks.
+\positionAndCompanyLine{\ph{Job Title}}{\ph{Company / Organization}}{\ph{MM/YYYY} - \ph{MM/YYYY}}
+\vspace{-0.7em}
+\begin{flushleft}{\badge{roleGrayBlue}{Tasks}}\end{flushleft}
+\vspace{-0.7em}
+\begin{itemize}
+    \item \textbf{\ph{Task 1}:} \ph{Describe the task and the result.}
+    \item \textbf{\ph{Task 2}:} \ph{Describe the task and the result.}
+    \item \textbf{\ph{Task 3}:} \ph{Describe the task and the result.}
+\end{itemize}
+\techStackList{\ph{Tool 1, Tool 2, Skill 1, Skill 2.}}
+
+\end{adjustwidth}
+
+%==============================================================================
+%  PROFESSIONAL DEVELOPMENT
+%  >>> Training, courses, bootcamps, language courses, career breaks for learning.
+%==============================================================================
+\cvSection{Professional Development}
+\begin{adjustwidth}{2em}{0em}
+
+%--------------------------------------------------------------- Entry 1 ----
+\positionAndCompanyLine{\ph{Training / Program Name}}{\ph{Institute / Provider}}{\ph{MM/YYYY} - Present}
+\vspace{-0.7em}
+\begin{itemize}
+    \item \ph{Completed courses or topics, e.g. Course 1, Course 2, Course 3.}
+    \item \ph{Current or planned program, with start date and main topics.}
+\end{itemize}
+\vspace{-2em}
+%--------------------------------------------------------------- Entry 2 ----
+% >>> A one-line entry (no bullet points), e.g. a language course.
+\positionAndCompanyLine{\ph{Course Name}}{\ph{Institute / Provider}}{\ph{MM/YYYY} - Present}
+
+\end{adjustwidth}
+
+%==============================================================================
+%  EDUCATION
+%  >>> Highest degree first. Delete the bullet points you do not need.
+%==============================================================================
+\cvSection{Education}
+\begin{adjustwidth}{2em}{0em}
+
+%-------------------------------------------------------------- Degree 1 ----
+\positionAndCompanyLine{\ph{Degree, e.g. Ph.D.} \textendash{} \ph{Field of Study}}{\ph{University}}{\ph{MM/YYYY} - \ph{MM/YYYY}}
+\vspace{-0.7em}
+\begin{itemize}
+    \item Title: \ph{Academic title, e.g. Dr. rer. nat.}
+    \vspace{-0.3em}
+    \item Subject: \ph{Specialization}
+    \vspace{-0.3em}
+    \item Dissertation Title: \ph{Title of your dissertation}
+\end{itemize}
+\vspace{-2.0em}
+%-------------------------------------------------------------- Degree 2 ----
+\positionAndCompanyLine{\ph{Degree, e.g. M.Sc.} \textendash{} \ph{Field of Study}}{\ph{University}}{\ph{MM/YYYY} - \ph{MM/YYYY}}
+\vspace{-0.7em}
+\begin{itemize}
+    \item Subject: \ph{Specialization}
+    \vspace{-0.3em}
+    \item Thesis Title: \ph{Title of your thesis}
+\end{itemize}
+
+\end{adjustwidth}
+
+%==============================================================================
+%  SKILLS
+%  >>> Three skills per row, separated by "&". End each row with "\\".
+%  >>> Rate each skill with \level{1} (basic) to \level{4} (expert).
+%  >>> Leave a cell empty if a row has fewer than three skills.
+%  >>> Rename the categories in the left column to fit your field.
+%==============================================================================
+\vspace{-1.7em}
+\cvSection{Skills}
+\vspace{-0.7em}
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\bfseries\raggedright}p{3cm} p{14.8cm}}
+
+%----------------
+% >>> Languages: use "Native" or a CEFR level (A1, A2, B1, B2, C1, C2).
+Languages &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+\ph{Language 1}: Native & \ph{Language 2}: \ph{C2} & \ph{Language 3}: \ph{B2} \\ & & \\
+\end{tabular} \\
+
+%----------------
+Programming &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+\ph{Language 1} \level{4} &
+\ph{Language 2} \level{3} &
+\ph{Language 3} \level{2} \\
+\ph{Language 4} \level{3} &
+\ph{Language 5} \level{1} &
+\ph{Language 6} \level{1} \\ & & \\
+\end{tabular} \\
+
+% >>> The categories below are free to choose: replace \ph{Category ...}
+% >>> with your own names (e.g. Tools, Methods, Soft Skills). Max. 6 entries each.
+%----------------
+\ph{Category 1} &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+\ph{Skill 1} \level{4} &
+\ph{Skill 2} \level{4} &
+\ph{Skill 3} \level{3} \\
+\ph{Skill 4} \level{3} &
+\ph{Skill 5} \level{2} &
+\ph{Skill 6} \level{2} \\ & & \\
+\end{tabular} \\
+
+%----------------
+\ph{Category 2} &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+\ph{Skill 1} \level{4} &
+\ph{Skill 2} \level{3} &
+\ph{Skill 3} \level{3} \\
+\ph{Skill 4} \level{2} &
+\ph{Skill 5} \level{2} &
+\ph{Skill 6} \level{1} \\ & & \\
+\end{tabular} \\
+
+%----------------
+\ph{Category 3} &
+\begin{tabular}[t]{@{}p{.33\linewidth}p{.33\linewidth}p{.33\linewidth}@{}}
+\ph{Skill 1} \level{3} &
+\ph{Skill 2} \level{2} &
+\ph{Skill 3} \level{1} \\ & & \\
+\end{tabular} \\
+
+\end{tabular}
+\end{table}
+
+%==============================================================================
+%  CERTIFICATIONS  (optional)
+%  >>> To HIDE this section, add a line "\iffalse" before "\cvSection{Certifications}"
+%  >>> and a line "\fi" after the last "\vspace" of the section.
+%  >>> Left column: topic. Right column: certificates, separated by $\bullet$.
+%==============================================================================
+\vspace{-1.7em}
+\cvSection{Certifications}
+\vspace{-0.7em}
+\begin{adjustwidth}{1em}{0em}
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\bfseries}p{5cm} p{12.8cm}}  % Topic + certificates
+\ph{Topic 1} & \ph{Certificate 1} $\bullet$ \ph{Certificate 2} $\bullet$ \ph{Certificate 3} \\
+\ph{Topic 2} & \ph{Certificate 1} \\
+\raggedright \ph{Topic 3} & \ph{Certificate 1} $\bullet$ \ph{Certificate 2} \\
+\ph{Topic 4} & \ph{Certificate 1} $\bullet$ \ph{Certificate 2} $\bullet$ \ph{Certificate 3} \\
+\end{tabular}
+\end{table}
+\end{adjustwidth}
+\vspace{-3.7em}
+
+%==============================================================================
+%  VOLUNTARY ACTIVITIES
+%  >>> Volunteer work, associations, committees, student councils.
+%  >>> Line 1: \positionAndCompanyLine{Role}{Place / Institution}{Dates}
+%  >>> Line 2: name of the organization or event.
+%==============================================================================
+\cvSection{Voluntary Activities}
+\begin{adjustwidth}{2em}{0em}
+
+\positionAndCompanyLine{\ph{Role}}{\ph{Place / Institution}}{\ph{MM/YYYY} - Present}
+\vspace{-0.8em}
+\ph{Organization or Event Name}
+\vspace{-1.2em}
+\positionAndCompanyLine{\ph{Role}}{\ph{Place / Institution}}{\ph{MM/YYYY} - \ph{MM/YYYY}}
+\vspace{-0.8em}
+\ph{Organization or Event Name}
+\vspace{-1.2em}
+\positionAndCompanyLine{\ph{Role}}{\ph{Place / Institution}}{\ph{MM/YYYY} - \ph{MM/YYYY}}
+\vspace{-0.8em}
+\ph{Organization or Event Name}
+\vspace{-1.2em}
+\positionAndCompanyLine{\ph{Role}}{\ph{Place / Institution}}{\ph{MM/YYYY}}
+\vspace{-0.8em}
+\ph{Organization or Event Name}
+
+\end{adjustwidth}
+
+\end{justify}
+\end{spacing}
+
+\end{document}

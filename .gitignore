@@ -1,0 +1,16 @@
+# Your own photo (keep it private)
+photo.jpg
+photo.png
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+*.pdf
+
+# ...except the showcase PDF shown on GitHub
+!CV_Showcase.pdf
