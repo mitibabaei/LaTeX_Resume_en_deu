@@ -1,6 +1,6 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{my_cv}[My custom CV class]
-\LoadClass[paper=a4,fontsize=9pt]{article}
+\LoadClass{article} % A4 paper and margins are set with the geometry package in the .tex files
 
 \usepackage{fontspec}
 \setmainfont{Roboto}
